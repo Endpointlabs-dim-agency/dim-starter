@@ -58,6 +58,9 @@ export function AssistantWidget() {
   const [activity, setActivity] = useState<string | null>(null);
   const [formDone, setFormDone] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  // Height of whatever the site pins to the bottom of the screen (a phone
+  // "Call now / Text us" bar): the bubble sits above it instead of behind it.
+  const [lift, setLift] = useState(0);
   const [formBusy, setFormBusy] = useState(false);
   const visitorKey = useRef<string>("");
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -109,6 +112,45 @@ export function AssistantWidget() {
       clearInterval(timer);
     };
   }, [refreshConfig]);
+
+  useEffect(() => {
+    if (open) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const measure = () => {
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+      let top = vh;
+      for (const el of Array.from(document.body.querySelectorAll<HTMLElement>("*"))) {
+        if (el.closest("[data-assistant-widget]")) continue;
+        const s = getComputedStyle(el);
+        if (s.position !== "fixed" && s.position !== "sticky") continue;
+        if (s.display === "none" || s.visibility === "hidden") continue;
+        const r = el.getBoundingClientRect();
+        // Full-width-ish strips touching the bottom edge only: the small
+        // corner badge and top headers never move the bubble.
+        if (r.height === 0 || r.height > vh * 0.4 || r.width < vw * 0.5) continue;
+        if (r.bottom < vh - 4) continue;
+        top = Math.min(top, r.top);
+      }
+      setLift(Math.max(0, Math.round(vh - top)));
+    };
+    const schedule = () => {
+      if (timer) return;
+      timer = setTimeout(() => {
+        timer = undefined;
+        measure();
+      }, 400);
+    };
+    measure();
+    window.addEventListener("resize", schedule);
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+    };
+  }, [open]);
 
   useEffect(() => {
     visitorKey.current = getVisitorKey();
@@ -294,7 +336,9 @@ export function AssistantWidget() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Chat with us"
-          className="fixed bottom-16 right-4 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105"
+          data-assistant-widget=""
+          style={{ bottom: `${(lift > 0 ? lift + 16 : 64)}px` }}
+          className="fixed right-4 z-[60] flex h-13 w-13 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105"
         >
           <MessageCircle className="h-6 w-6" />
         </button>
@@ -303,7 +347,7 @@ export function AssistantWidget() {
       {open && (
         <div
           className={cn(
-            "fixed z-40 flex flex-col overflow-hidden border border-border bg-card shadow-2xl",
+            "fixed z-[60] flex flex-col overflow-hidden border border-border bg-card shadow-2xl",
             "inset-x-0 bottom-0 top-16 rounded-t-2xl",
             "sm:inset-auto sm:bottom-16 sm:right-4 sm:top-auto sm:h-[540px] sm:max-h-[calc(100vh-7rem)] sm:w-[380px] sm:rounded-2xl",
           )}
@@ -445,7 +489,7 @@ export function AssistantWidget() {
             )}
           </div>
 
-          <div className="border-t border-border p-3">
+          <div className="border-t border-border p-3 pb-12 sm:pb-3">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
