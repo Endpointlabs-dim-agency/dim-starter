@@ -159,8 +159,8 @@ export function Hero({
         className={cn(
           "absolute inset-0 -z-10",
           centered
-            ? "bg-gradient-to-b from-black/70 via-black/55 to-black/75"
-            : "bg-black/60 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/60 lg:to-black/25",
+            ? "bg-gradient-to-b from-black/50 via-black/30 to-black/50"
+            : "bg-black/45 lg:bg-gradient-to-r lg:from-black/70 lg:via-black/35 lg:to-transparent",
         )}
       />
       <div className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
