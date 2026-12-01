@@ -199,6 +199,41 @@ with the link. This is a hard security rule, not a style preference:
 6. Whole-app admin tools (a CRM or booking manager where every page is
    owner data) get the gate at the layout level once real data flows —
    wrap the layout's children in `<OwnerGate>`.
+7. **Interactive owner pages (client components).** `lib/owner-auth.ts`,
+   `components/owner-gate.tsx` and `lib/db.ts` are SERVER-ONLY. A
+   `"use client"` file must never import them, directly or through another
+   lib file — Next.js then fails with "You're importing a component that
+   needs "server-only" / "next/headers"". The safe shape:
+   ```tsx
+   // app/customers/page.tsx — server component
+   import { OwnerGate } from "@/components/owner-gate";
+   import { getCustomers } from "@/lib/customers";
+   import CustomersClient from "./client-page";
+   export default async function Page() {
+     const rows = await getCustomers();
+     return <OwnerGate title="Customers"><CustomersClient rows={rows} /></OwnerGate>;
+   }
+   ```
+   ```tsx
+   // app/customers/client-page.tsx — "use client"
+   import { createCustomer } from "@/lib/customers-actions"; // "use server" file
+   import type { Customer } from "@/lib/customers";          // types only
+   ```
+   ```ts
+   // lib/customers-actions.ts
+   "use server";
+   import { requireOwner } from "@/lib/owner-auth";
+   export async function createCustomer(form: FormData) {
+     await requireOwner();
+     // … write with db()
+   }
+   ```
+   Client files may import server actions from a `"use server"` file; Next
+   sends only references to the browser. If the error names
+   `lib/owner-auth.ts`, read its "Import trace" — the last line is the client
+   file to fix. If the import graph is already clean and the error stays,
+   the dev server holds a stale compile: restart it once; do not rewrite
+   owner-auth.
 
 Public marketing pages, menus, galleries, and content the OWNER authored
 for the public stay public — the gate is for data OTHER people submitted.

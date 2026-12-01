@@ -9,7 +9,8 @@ import { OwnerGateForm } from "@/components/owner-gate-form";
 // who typed it in. Renders
 // children only for the verified owner; everyone else sees the passcode
 // screen. Server component: the protected markup is never sent to the
-// browser for non-owners.
+// browser for non-owners. Use it in a server page.tsx around a client
+// component — never import it into a "use client" file.
 export async function OwnerGate({
   children,
   title = "Owner access",

@@ -1,6 +1,15 @@
+import "server-only";
 import { cookies } from "next/headers";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
+// SERVER-ONLY. Never import this file (or components/owner-gate) from a
+// "use client" file, directly or through another lib file. Client pages:
+// wrap <OwnerGate> around the client component in the server page.tsx, and
+// call server actions from a "use server" file (lib/*-actions.ts) that call
+// requireOwner(). If Next reports 'needs "server-only"' for this file, the
+// last line of its "Import trace" is the client file to fix.
+// See CLAUDE.md "Owner pages" item 7.
+//
 // Owner access for this app. OWNER_PASSCODE is injected by the platform
 // (preview and production); the business owner reads it from the Keys panel
 // in their EndpointLabs workspace. The session cookie stores an HMAC derived
