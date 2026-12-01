@@ -493,7 +493,9 @@ content server-rendered and the facts accurate:
   it powers click-to-edit in the builder preview, hides Next's dev error
   overlay (developer chrome the owner must never see), and reports app
   errors to the builder so the preview can mask broken mid-build states.
-  It is compiled out of production builds.
+  It is compiled out of production builds. Never remove
+  `instrumentation-client.ts` either: it hides the same dev overlay on
+  pages that fail to compile, where the layout (and PreviewBridge) never runs.
 - Never remove or rewrite `app/error.tsx` or `app/global-error.tsx` into
   technical output — they replace Next's raw "Application error" screens
   with calm copy the site owner (and their visitors) can see. Keep them
