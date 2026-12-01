@@ -8,8 +8,14 @@ import { useEffect } from "react";
 // embedded in a trusted parent. Compiled out of production builds; the live
 // site never carries any of this. DO NOT REMOVE from app/layout.tsx.
 
+// The builder is served from the apex AND the app subdomain (signed-in
+// users land on https://endpointlabs.io/builder). Missing the apex here
+// silently disabled click-to-target, visual text edit, and crash reports
+// for everyone building there (found 2026-12-01).
 const ALLOWED_PARENTS = [
   "https://app.endpointlabs.io",
+  "https://endpointlabs.io",
+  "https://www.endpointlabs.io",
   "http://localhost:3000",
 ];
 
