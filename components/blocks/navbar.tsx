@@ -14,7 +14,11 @@ export interface NavbarProps {
 }
 
 export function Navbar({ brand, links: rawLinks = [], cta, sticky = true }: NavbarProps) {
-  const links = uniqueByHref(rawLinks);
+  // The CTA button already links to its page: a text link to the same
+  // href beside it reads as a duplicate menu item.
+  const links = uniqueByHref(rawLinks).filter(
+    (l) => !cta || l.href.replace(/\/+$/, "") !== cta.href.replace(/\/+$/, ""),
+  );
   const [open, setOpen] = useState(false);
   return (
     <header
