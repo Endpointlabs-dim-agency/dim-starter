@@ -44,9 +44,28 @@ CSS approach, or state manager.
     pages in it) · `PageHeader` (title/description/actions) · `StatCards`
     (KPI row w/ deltas) · `DataTable` (typed columns, built-in search,
     empty message, row click, toolbar slot) · `FormSection` (settings-style
-    field groups) · `EmptyState`. First builds have no database — power
-    tables/forms with useState + realistic seed data so the app feels alive;
-    wire persistence when a database is provisioned.
+    field groups) · `FormGrid` + `FormField` (every form: label, control,
+    hint, error, spaced for touch) · `EmptyState`. First builds have no
+    database — power tables/forms with useState + realistic seed data so
+    the app feels alive; wire persistence when a database is provisioned.
+  - **One search box per list.** `DataTable` owns it. Client search: pass
+    `searchKeys`. Server search: pass `query` + `onQueryChange` and load
+    the matching rows yourself. Never render another search input on a
+    page that has a `DataTable`.
+  - **One nav list.** `lib/app-nav.ts` holds `mainNav` (public pages, or
+    every page of an app with no owner pages) and `ownerNav` (owner-only
+    pages). Every `Navbar` gets `links={mainNav}` and every `AppShell` gets
+    `nav={ownerNav}` (or `mainNav` when there are no owner pages). You may
+    map over a list to add icons; never add, drop or rename items in a
+    page. When you add or remove a page, change `lib/app-nav.ts` once.
+  - **Forms.** Build every field with `FormField` inside a `FormGrid`, using
+    the `components/ui` Input / Textarea / Select / Switch. Never hand-roll
+    `<input>`/`<label>` styling. Put the submit button below the fields,
+    full width on phones (`w-full sm:w-auto`).
+  - **Only claim what works.** A feature counts as built only when its
+    controls really do the job (an upload control uploads, a filter
+    filters). If you cannot wire it now, leave it out or show a disabled
+    control labeled "Not set up yet", and name it in your final message.
 - **Bar**: 2026-quality design — strong typographic hierarchy, generous
   whitespace, ONE accent used with restraint but with COMMITMENT (at least
   one saturated accent moment per page; the minimal theme is the

@@ -18,9 +18,9 @@ export function FormSection({ title, description, children, footer }: FormSectio
         {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
       </div>
       <Card className="border-border">
-        <CardContent className="space-y-5 p-6">{children}</CardContent>
+        <CardContent className="space-y-5 p-4 sm:p-6">{children}</CardContent>
         {footer && (
-          <div className="flex items-center justify-end gap-2 border-t border-border px-6 py-4">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border px-4 py-4 sm:px-6">
             {footer}
           </div>
         )}

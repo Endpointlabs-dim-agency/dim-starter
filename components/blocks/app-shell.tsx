@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, uniqueByHref } from "@/lib/utils";
 
 export interface AppShellProps {
   brand: React.ReactNode;
@@ -23,13 +23,13 @@ export function AppShell({ brand, nav, topbar, footerNote, children }: AppShellP
 
   const navList = (
     <nav className="flex flex-1 flex-col gap-1 p-3">
-      {nav.map((item) => {
+      {uniqueByHref(nav).map((item) => {
         const active =
           pathname === item.href ||
           (item.href !== "/" && pathname?.startsWith(item.href));
         return (
           <Link
-            key={item.href + item.label}
+            key={item.href}
             href={item.href}
             onClick={() => setOpen(false)}
             className={cn(

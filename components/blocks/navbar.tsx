@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn, uniqueByHref } from "@/lib/utils";
 
 export interface NavbarProps {
   brand: React.ReactNode;
@@ -13,7 +13,8 @@ export interface NavbarProps {
   sticky?: boolean;
 }
 
-export function Navbar({ brand, links = [], cta, sticky = true }: NavbarProps) {
+export function Navbar({ brand, links: rawLinks = [], cta, sticky = true }: NavbarProps) {
+  const links = uniqueByHref(rawLinks);
   const [open, setOpen] = useState(false);
   return (
     <header

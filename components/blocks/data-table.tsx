@@ -26,6 +26,11 @@ export interface DataTableProps<T> {
   rows: T[];
   /** Enables the search box; matches against these row properties. */
   searchKeys?: Array<keyof T>;
+  /** Server search: pass the box's value and a change handler. The table
+   *  then shows its ONE search box but does not filter `rows` itself —
+   *  load the matching rows yourself. Never add a second search input. */
+  query?: string;
+  onQueryChange?: (query: string) => void;
   searchPlaceholder?: string;
   emptyMessage?: string;
   /** Extra toolbar content (filter selects, add buttons…). */
@@ -43,28 +48,36 @@ export function DataTable<T extends Record<string, unknown>>({
   emptyMessage = "Nothing here yet.",
   toolbar,
   onRowClick,
+  query: controlledQuery,
+  onQueryChange,
 }: DataTableProps<T>) {
-  const [query, setQuery] = useState("");
+  const [localQuery, setLocalQuery] = useState("");
+  const serverSearch = onQueryChange !== undefined;
+  const query = serverSearch ? (controlledQuery ?? "") : localQuery;
+  const setQuery = serverSearch ? onQueryChange : setLocalQuery;
+  const showSearch = serverSearch || Boolean(searchKeys?.length);
   const filtered = useMemo(() => {
-    if (!query.trim() || !searchKeys?.length) return rows;
+    if (serverSearch || !query.trim() || !searchKeys?.length) return rows;
     const q = query.toLowerCase();
     return rows.filter((r) =>
       searchKeys.some((k) => String(r[k] ?? "").toLowerCase().includes(q)),
     );
-  }, [rows, query, searchKeys]);
+  }, [rows, query, searchKeys, serverSearch]);
 
   return (
     <div>
-      {(searchKeys?.length || toolbar) && (
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          {searchKeys?.length ? (
-            <div className="relative">
+      {(showSearch || toolbar) && (
+        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          {showSearch ? (
+            <div className="relative w-full sm:w-64">
               <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-64 pl-8"
+                aria-label={searchPlaceholder.replace(/…$/, "")}
+                type="search"
+                className="w-full pl-8"
               />
             </div>
           ) : null}

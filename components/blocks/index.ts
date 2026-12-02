@@ -14,4 +14,5 @@ export { StatCards } from "./stat-cards";
 export { DataTable } from "./data-table";
 export type { DataTableColumn } from "./data-table";
 export { FormSection } from "./form-section";
+export { FormGrid, FormField } from "./form-field";
 export { EmptyState } from "./empty-state";
