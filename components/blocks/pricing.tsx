@@ -4,8 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { SectionShell, type SectionTone } from "./section";
 
 export interface PricingProps {
+  id?: string;
+  /** Band background: alternate tones down the page. */
+  tone?: SectionTone;
   title?: React.ReactNode;
   subtitle?: string;
   tiers: Array<{
@@ -19,30 +23,30 @@ export interface PricingProps {
   }>;
 }
 
-export function Pricing({ title, subtitle, tiers }: PricingProps) {
+export function Pricing({ id, tone, title, subtitle, tiers }: PricingProps) {
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <SectionShell id={id} tone={tone} width="default">
       {(title || subtitle) && (
         <div className="mb-10 max-w-2xl">
           {title && (
-            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+            <h2 className="heading text-4xl sm:text-5xl">{title}</h2>
           )}
           {subtitle && <p className="mt-3 text-lg text-muted-foreground">{subtitle}</p>}
         </div>
       )}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
         {tiers.map((t) => (
           <Card
             key={t.name}
-            className={cn("relative border-border", t.highlighted && "border-primary shadow-sm")}
+            className={cn("relative border-border transition duration-300 hover:-translate-y-1 hover:shadow-xl", t.highlighted && "border-2 border-primary shadow-xl shadow-primary/15 lg:-translate-y-3 lg:hover:-translate-y-4")}
           >
             {t.highlighted && (
               <Badge className="absolute -top-2.5 left-6">Most popular</Badge>
             )}
-            <CardContent className="flex h-full flex-col p-6">
-              <h3 className="font-medium">{t.name}</h3>
+            <CardContent className="flex h-full flex-col p-7">
+              <h3 className="heading text-xl">{t.name}</h3>
               <p className="mt-3">
-                <span className="font-display text-4xl font-semibold">{t.price}</span>
+                <span className="heading text-5xl">{t.price}</span>
                 {t.period && <span className="text-sm text-muted-foreground"> {t.period}</span>}
               </p>
               {t.description && (
@@ -56,13 +60,13 @@ export function Pricing({ title, subtitle, tiers }: PricingProps) {
                   </li>
                 ))}
               </ul>
-              <Button asChild className="mt-6" variant={t.highlighted ? "default" : "outline"}>
+              <Button asChild size="lg" className="mt-7 h-11" variant={t.highlighted ? "default" : "outline"}>
                 <Link href={t.cta.href}>{t.cta.label}</Link>
               </Button>
             </CardContent>
           </Card>
         ))}
       </div>
-    </section>
+    </SectionShell>
   );
 }

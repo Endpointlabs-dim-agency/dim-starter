@@ -9,11 +9,11 @@ export interface FooterProps {
 
 export function Footer({ brand, tagline, columns = [], finePrint }: FooterProps) {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+    <footer className="tone-dark">
+      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="max-w-xs">
-            <p className="font-display text-lg font-semibold">{brand}</p>
+            <p className="heading text-3xl">{brand}</p>
             {tagline && <p className="mt-2 text-sm text-muted-foreground">{tagline}</p>}
           </div>
           {columns.length > 0 && (

@@ -28,7 +28,7 @@ export function Navbar({ brand, links: rawLinks = [], cta, sticky = true }: Navb
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-display text-lg font-semibold tracking-tight">
+        <Link href="/" className="heading text-xl">
           {brand}
         </Link>
         <nav className="hidden items-center gap-7 md:flex">
@@ -42,7 +42,7 @@ export function Navbar({ brand, links: rawLinks = [], cta, sticky = true }: Navb
             </Link>
           ))}
           {cta && (
-            <Button asChild size="sm">
+            <Button asChild size="sm" className="h-9 px-4">
               <Link href={cta.href}>{cta.label}</Link>
             </Button>
           )}
