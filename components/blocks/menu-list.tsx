@@ -28,10 +28,14 @@ export function MenuList({ id, tone, eyebrow, title, subtitle, sections }: MenuL
     <SectionShell id={id} tone={tone} width={many ? "default" : "narrow"}>
       <SectionIntro eyebrow={eyebrow} title={title} subtitle={subtitle} align="center" />
       <div className={cn("grid gap-6", many && "lg:grid-cols-2")}>
-        {sections.map((s) => (
+        {sections.map((s, i) => (
           <div
             key={s.title}
-            className="rounded-[calc(var(--radius)*1.5)] border border-border bg-card p-6 text-card-foreground sm:p-8"
+            className={cn(
+              "rounded-[calc(var(--radius)*1.5)] border border-border bg-card p-6 text-card-foreground sm:p-8",
+              // Odd count: the last group spans both columns, no lone card.
+              many && sections.length % 2 === 1 && i === sections.length - 1 && "lg:col-span-2",
+            )}
           >
             <div className="mb-6 border-b-2 border-primary pb-4">
               <h3 className="heading text-2xl sm:text-3xl">{s.title}</h3>
