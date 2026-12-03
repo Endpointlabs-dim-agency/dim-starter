@@ -1,50 +1,61 @@
+import { cn } from "@/lib/utils";
+import { SectionIntro, SectionShell, type SectionTone } from "./section";
+
 export interface MenuListProps {
+  id?: string;
+  /** Band background: alternate tones down the page. */
+  tone?: SectionTone;
+  eyebrow?: string;
   title?: React.ReactNode;
   subtitle?: string;
   sections: Array<{
     title: string;
+    /** One line under the group title (who it is for, what is included). */
+    note?: string;
     items: Array<{ name: string; description?: string; price?: string; tag?: string }>;
   }>;
 }
 
-/** Price/menu/service lists: restaurant menus, salon services, class schedules. */
-export function MenuList({ title, subtitle, sections }: MenuListProps) {
+/**
+ * Price/menu/service lists: restaurant menus, salon services, class
+ * schedules. Each group is its own card; groups sit two across on wide
+ * screens, so long lists never read like a document.
+ */
+export function MenuList({ id, tone, eyebrow, title, subtitle, sections }: MenuListProps) {
+  const many = sections.length > 1;
   return (
-    <section className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6 sm:py-20">
-      {(title || subtitle) && (
-        <div className="mb-10 text-center">
-          {title && (
-            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-          )}
-          {subtitle && <p className="mt-3 text-lg text-muted-foreground">{subtitle}</p>}
-        </div>
-      )}
-      <div className="space-y-12">
+    <SectionShell id={id} tone={tone} width={many ? "default" : "narrow"}>
+      <SectionIntro eyebrow={eyebrow} title={title} subtitle={subtitle} align="center" />
+      <div className={cn("grid gap-6", many && "lg:grid-cols-2")}>
         {sections.map((s) => (
-          <div key={s.title}>
-            <h3 className="mb-5 text-sm font-medium uppercase tracking-widest text-primary">
-              {s.title}
-            </h3>
+          <div
+            key={s.title}
+            className="rounded-[calc(var(--radius)*1.5)] border border-border bg-card p-6 text-card-foreground sm:p-8"
+          >
+            <div className="mb-6 border-b-2 border-primary pb-4">
+              <h3 className="heading text-2xl sm:text-3xl">{s.title}</h3>
+              {s.note && <p className="mt-1.5 text-sm text-muted-foreground">{s.note}</p>}
+            </div>
             <ul className="space-y-5">
               {s.items.map((item) => (
                 <li key={item.name} className="flex items-baseline gap-3">
                   <div className="min-w-0">
-                    <p className="font-medium">
+                    <p className="font-semibold">
                       {item.name}
                       {item.tag && (
-                        <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-normal text-primary">
+                        <span className="ml-2 inline-block rounded-full bg-primary px-2 py-0.5 align-middle text-[0.7rem] font-semibold uppercase tracking-wide text-primary-foreground">
                           {item.tag}
                         </span>
                       )}
                     </p>
                     {item.description && (
-                      <p className="mt-0.5 text-sm text-muted-foreground">{item.description}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
                     )}
                   </div>
                   {item.price && (
                     <>
-                      <span className="mx-1 flex-1 border-b border-dotted border-border" />
-                      <span className="font-medium tabular-nums">{item.price}</span>
+                      <span className="mx-1 flex-1 translate-y-[-0.2rem] border-b border-dotted border-muted-foreground/40" />
+                      <span className="heading whitespace-nowrap text-lg tabular-nums text-primary">{item.price}</span>
                     </>
                   )}
                 </li>
@@ -53,6 +64,6 @@ export function MenuList({ title, subtitle, sections }: MenuListProps) {
           </div>
         ))}
       </div>
-    </section>
+    </SectionShell>
   );
 }

@@ -10,19 +10,19 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: oklch(0.5 0.2 262);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
+  --accent: oklch(0.93 0.04 255);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: oklch(0.5 0.2 262);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -31,6 +31,13 @@
   --radius: 0.625rem;
   --font-sans-active: var(--font-inter);
   --font-display-active: var(--font-inter);
+  --heading-weight: 600;
+  --heading-tracking: -0.025em;
+  --heading-case: none;
+  --surface-2: oklch(0.975 0.004 250);
+  --texture: radial-gradient(color-mix(in oklch, var(--foreground) 16%, transparent) 1px, transparent 1.5px);
+  --texture-size: 22px 22px;
+  --button-radius: calc(var(--radius) - 2px);
 }
 
 /* ---- Theme presets ------------------------------------------------------
@@ -59,6 +66,13 @@
   --ring: oklch(0.42 0.14 20);
   --radius: 0.25rem;
   --font-display-active: var(--font-fraunces);
+  --heading-weight: 450;
+  --heading-tracking: -0.02em;
+  --heading-case: none;
+  --surface-2: oklch(0.955 0.016 80);
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-size: 180px 180px;
+  --button-radius: 999px;
 }
 
 [data-theme="warm"] {
@@ -81,6 +95,13 @@
   --ring: oklch(0.58 0.14 40);
   --radius: 0.75rem;
   --font-display-active: var(--font-fraunces);
+  --heading-weight: 560;
+  --heading-tracking: -0.02em;
+  --heading-case: none;
+  --surface-2: oklch(0.945 0.03 68);
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-size: 180px 180px;
+  --button-radius: 999px;
 }
 
 [data-theme="bold"] {
@@ -104,6 +125,13 @@
   --radius: 0.5rem;
   --font-sans-active: var(--font-grotesk);
   --font-display-active: var(--font-grotesk);
+  --heading-weight: 700;
+  --heading-tracking: -0.04em;
+  --heading-case: uppercase;
+  --surface-2: oklch(0.2 0.02 270);
+  --texture: linear-gradient(color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px);
+  --texture-size: 56px 56px;
+  --button-radius: calc(var(--radius) - 2px);
 }
 
 [data-theme="minimal"] {
@@ -126,6 +154,13 @@
   --ring: oklch(0.13 0 0);
   --radius: 0.125rem;
   --font-display-active: var(--font-grotesk);
+  --heading-weight: 600;
+  --heading-tracking: -0.045em;
+  --heading-case: none;
+  --surface-2: oklch(0.97 0 0);
+  --texture: linear-gradient(color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px);
+  --texture-size: 56px 56px;
+  --button-radius: 0px;
 }
 
 [data-theme="organic"] {
@@ -148,6 +183,76 @@
   --ring: oklch(0.45 0.09 150);
   --radius: 1rem;
   --font-display-active: var(--font-fraunces);
+  --heading-weight: 520;
+  --heading-tracking: -0.02em;
+  --heading-case: none;
+  --surface-2: oklch(0.94 0.026 135);
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-size: 180px 180px;
+  --button-radius: 999px;
+}
+
+/* luxe — near-black, champagne gold, high-contrast serif. Spas, fine dining,
+   jewelers, real estate, cocktail bars, premium services. */
+[data-theme="luxe"] {
+  --background: oklch(0.17 0.008 70);
+  --foreground: oklch(0.95 0.015 85);
+  --card: oklch(0.21 0.01 70);
+  --card-foreground: oklch(0.95 0.015 85);
+  --popover: oklch(0.21 0.01 70);
+  --popover-foreground: oklch(0.95 0.015 85);
+  --primary: oklch(0.8 0.1 82);
+  --primary-foreground: oklch(0.17 0.008 70);
+  --secondary: oklch(0.25 0.012 70);
+  --secondary-foreground: oklch(0.95 0.015 85);
+  --muted: oklch(0.25 0.012 70);
+  --muted-foreground: oklch(0.74 0.02 80);
+  --accent: oklch(0.28 0.02 75);
+  --accent-foreground: oklch(0.95 0.015 85);
+  --border: oklch(0.8 0.1 82 / 18%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.8 0.1 82);
+  --radius: 0.125rem;
+  --font-display-active: var(--font-instrument);
+  --heading-weight: 400;
+  --heading-tracking: -0.01em;
+  --heading-case: none;
+  --surface-2: oklch(0.205 0.01 70);
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-size: 180px 180px;
+  --button-radius: 0px;
+}
+
+/* playful — cream paper, punchy violet + sunny yellow, chunky grotesk, pill
+   buttons. Kids, pets, cafés, bakeries, events, creators, consumer apps. */
+[data-theme="playful"] {
+  --background: oklch(0.985 0.012 95);
+  --foreground: oklch(0.23 0.05 285);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23 0.05 285);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.23 0.05 285);
+  --primary: oklch(0.6 0.2 32);
+  --primary-foreground: oklch(0.99 0.01 95);
+  --secondary: oklch(0.92 0.12 95);
+  --secondary-foreground: oklch(0.25 0.05 285);
+  --muted: oklch(0.955 0.025 95);
+  --muted-foreground: oklch(0.48 0.04 285);
+  --accent: oklch(0.88 0.15 92);
+  --accent-foreground: oklch(0.25 0.05 285);
+  --border: oklch(0.23 0.05 285 / 14%);
+  --input: oklch(0.23 0.05 285 / 18%);
+  --ring: oklch(0.6 0.2 32);
+  --radius: 1.25rem;
+  --font-sans-active: var(--font-bricolage);
+  --font-display-active: var(--font-bricolage);
+  --heading-weight: 750;
+  --heading-tracking: -0.035em;
+  --heading-case: none;
+  --surface-2: oklch(0.95 0.045 300);
+  --texture: radial-gradient(color-mix(in oklch, var(--primary) 22%, transparent) 1.5px, transparent 2px);
+  --texture-size: 26px 26px;
+  --button-radius: 999px;
 }
 
 .dark {
@@ -209,6 +314,120 @@
   --font-sans: var(--font-sans-active), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
   --font-display: var(--font-display-active), ui-sans-serif, system-ui, sans-serif;
+  --color-surface-2: var(--surface-2);
+  --animate-marquee: marquee 38s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---- Design utilities (every theme sets the tokens they read) ----------- */
+
+/* Headings in the theme's own voice: display font, weight, tracking, case. */
+@utility heading {
+  font-family: var(--font-display-active), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-case);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* The theme's texture (dots / grid / grain) as a background layer. */
+@utility bg-texture {
+  background-image: var(--texture);
+  background-size: var(--texture-size);
+}
+
+/* Soft primary-colored glow, for statement heroes and feature bands. */
+@utility bg-glow {
+  background-image:
+    radial-gradient(60% 55% at 15% 0%, color-mix(in oklch, var(--primary) 26%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 95% 20%, color-mix(in oklch, var(--accent) 45%, transparent), transparent 70%);
+}
+
+/* Scroll reveal: CSS only, content is always in the HTML (crawlers and
+   no-JS see it). Browsers without scroll timelines show it immediately. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/* Section tones: a full-width band whose CHILDREN see re-mapped tokens, so
+   every block inside (cards, muted text, buttons, borders) reads correctly
+   on the band. Two steps (band sets --tone-*, children read them) avoid
+   self-referencing custom properties. */
+@utility tone-muted {
+  background-color: var(--surface-2);
+}
+@utility tone-dark {
+  --tone-bg: var(--foreground);
+  --tone-fg: var(--background);
+  background-color: var(--tone-bg);
+  color: var(--tone-fg);
+  & > * {
+    --background: var(--tone-bg);
+    --foreground: var(--tone-fg);
+    --card: color-mix(in oklch, var(--tone-fg) 7%, var(--tone-bg));
+    --card-foreground: var(--tone-fg);
+    --muted: color-mix(in oklch, var(--tone-fg) 10%, var(--tone-bg));
+    --muted-foreground: color-mix(in oklch, var(--tone-fg) 72%, var(--tone-bg));
+    --secondary: color-mix(in oklch, var(--tone-fg) 12%, var(--tone-bg));
+    --secondary-foreground: var(--tone-fg);
+    --accent: color-mix(in oklch, var(--tone-fg) 14%, var(--tone-bg));
+    --accent-foreground: var(--tone-fg);
+    --surface-2: color-mix(in oklch, var(--tone-fg) 6%, var(--tone-bg));
+    --border: color-mix(in oklch, var(--tone-fg) 16%, transparent);
+    --input: color-mix(in oklch, var(--tone-fg) 22%, transparent);
+  }
+}
+@utility tone-primary {
+  --tone-bg: var(--primary);
+  --tone-fg: var(--primary-foreground);
+  background-color: var(--tone-bg);
+  color: var(--tone-fg);
+  & > * {
+    --background: var(--tone-bg);
+    --foreground: var(--tone-fg);
+    --card: color-mix(in oklch, var(--tone-fg) 10%, var(--tone-bg));
+    --card-foreground: var(--tone-fg);
+    --muted: color-mix(in oklch, var(--tone-fg) 12%, var(--tone-bg));
+    --muted-foreground: color-mix(in oklch, var(--tone-fg) 80%, var(--tone-bg));
+    --secondary: color-mix(in oklch, var(--tone-fg) 14%, var(--tone-bg));
+    --secondary-foreground: var(--tone-fg);
+    --accent: color-mix(in oklch, var(--tone-fg) 16%, var(--tone-bg));
+    --accent-foreground: var(--tone-fg);
+    --surface-2: color-mix(in oklch, var(--tone-fg) 8%, var(--tone-bg));
+    --border: color-mix(in oklch, var(--tone-fg) 22%, transparent);
+    --input: color-mix(in oklch, var(--tone-fg) 28%, transparent);
+    --primary: var(--tone-fg);
+    --primary-foreground: var(--tone-bg);
+    --ring: var(--tone-fg);
+  }
+}
+
+/* Monochrome themes: the primary IS the dark tone color, so buttons on a
+   dark band flip to the light color instead of vanishing. */
+[data-theme="minimal"] .tone-dark > *,
+[data-theme="engineered"] .tone-dark > * {
+  --primary: oklch(0.72 0.15 255);
+  --primary-foreground: oklch(0.15 0 0);
+}
+[data-theme="minimal"] .tone-dark > * {
+  --primary: var(--tone-fg);
+  --primary-foreground: var(--tone-bg);
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
 }
 
 @layer base {

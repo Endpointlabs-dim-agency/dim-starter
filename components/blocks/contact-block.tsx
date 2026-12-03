@@ -7,8 +7,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { SectionShell, type SectionTone } from "./section";
 
 export interface ContactBlockProps {
+  id?: string;
+  /** Band background: alternate tones down the page. */
+  tone?: SectionTone;
   title?: React.ReactNode;
   subtitle?: string;
   /** Address lines, phone, hours — rendered beside the form. */
@@ -19,6 +23,8 @@ export interface ContactBlockProps {
 }
 
 export function ContactBlock({
+  id,
+  tone,
   title = "Get in touch",
   subtitle,
   details = [],
@@ -28,10 +34,10 @@ export function ContactBlock({
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [busy, setBusy] = useState(false);
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <SectionShell id={id} tone={tone} width="default">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+          <h2 className="heading text-4xl sm:text-5xl">{title}</h2>
           {subtitle && <p className="mt-3 text-lg text-muted-foreground">{subtitle}</p>}
           {details.length > 0 && (
             <dl className="mt-8 space-y-4">
@@ -103,6 +109,6 @@ export function ContactBlock({
           </CardContent>
         </Card>
       </div>
-    </section>
+    </SectionShell>
   );
 }

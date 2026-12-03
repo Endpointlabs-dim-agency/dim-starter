@@ -29,6 +29,18 @@ const grotesk = localFont({
   variable: "--font-grotesk",
   weight: "300 700",
 });
+const bricolage = localFont({
+  src: "./fonts/BricolageGrotesqueVariable.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
+});
+const instrument = localFont({
+  src: [
+    { path: "./fonts/InstrumentSerif.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/InstrumentSerifItalic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-instrument",
+});
 
 // Site name, description, Open Graph, Twitter and robots come from
 // lib/site.json via siteMetadata(). Edit lib/site.json, not this line.
@@ -36,7 +48,7 @@ const grotesk = localFont({
 export const metadata: Metadata = siteMetadata();
 
 // data-theme selects one of the preset themes defined in globals.css:
-// engineered | editorial | warm | bold | minimal | organic
+// engineered | editorial | warm | bold | minimal | organic | luxe | playful
 export default function RootLayout({
   children,
 }: {
@@ -46,7 +58,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="engineered"
-      className={`${sans.variable} ${mono.variable} ${serifDisplay.variable} ${grotesk.variable}`}
+      className={`${sans.variable} ${mono.variable} ${serifDisplay.variable} ${grotesk.variable} ${bricolage.variable} ${instrument.variable}`}
     >
       <body>
         <SiteJsonLd />

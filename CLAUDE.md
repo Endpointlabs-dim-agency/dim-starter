@@ -17,28 +17,48 @@ CSS approach, or state manager.
   `border-border`, `bg-primary`, `text-primary-foreground`, `bg-destructive`,
   `chart-1..5`, radius via `rounded-lg` etc.). Fonts: `font-sans` (body),
   `font-display` (headings), `font-mono` — already loaded in `app/layout.tsx`.
-- **Themes**: `<html data-theme="…">` selects a full preset (colors, radius,
-  fonts) from `globals.css`: `engineered` (neutral, precise) · `editorial`
-  (cream + serif, restaurants/studios) · `warm` (terracotta, hospitality/
-  wellness) · `bold` (dark + electric, fitness/nightlife/tech) · `minimal`
-  (stark black-on-white, fashion/architecture) · `organic` (sage + rounded,
-  garden/outdoors/sustainable). Pick the one that fits the business; restyle
-  further by adjusting tokens, not by scattering raw colors. Dark mode: the
-  `dark` class on `<html>` still works with the default theme.
+- **Themes (style directions)**: `<html data-theme="…">` selects a full
+  preset from `globals.css` — colors, fonts, heading voice (weight, tracking,
+  case), button shape, an alternate surface and a texture: `engineered`
+  (crisp + cobalt: tech, B2B, pro services) · `editorial` (cream + serif:
+  restaurants, cafés, studios) · `warm` (terracotta: hospitality, wellness,
+  family businesses) · `bold` (dark, electric, uppercase: fitness, nightlife,
+  trades with attitude) · `minimal` (stark black-on-white: fashion,
+  architecture) · `organic` (sage + rounded: garden, outdoors, sustainable) ·
+  `luxe` (near-black + gold serif: spas, fine dining, jewelers, real estate)
+  · `playful` (cream + coral, chunky type, pill buttons: kids, pets, bakeries,
+  events). Restyle further by adjusting tokens, never by scattering raw
+  colors.
+- **Design utilities** (every theme sets what they read): `heading` (the
+  theme's heading font, weight, tracking and case — use it on every
+  heading you write) · `bg-texture` (the theme's dots/grid/grain) ·
+  `bg-glow` (soft brand-color glow) · `tone-muted` / `tone-primary` /
+  `tone-dark` (full-width bands; tokens inside re-map so cards, muted text
+  and buttons stay readable) · `reveal` (scroll fade-in, CSS only) ·
+  `bg-surface-2`.
 - **Section blocks — compose from these FIRST** (`components/blocks/`, all
   exported from `@/components/blocks`). They are token-driven, responsive,
   and follow every theme automatically. Write real copy into their props;
   hand-roll custom sections only when a concept genuinely doesn't fit.
-  - Marketing/front door: `Navbar` (brand, links, cta) · `Hero` (badge,
-    title, subtitle, ctas, align, media?, stats?, backgroundImage?) — for
-    ANY photo behind the headline pass `backgroundImage={{ src, alt }}`: it
-    adds the dark overlay and light text so the headline always reads.
-    Never hand-roll a photo hero (absolute image, -z-10, custom overlay) and
-    never put a background photo in `media` (`media` sits BESIDE the copy) · `FeatureGrid` (features
-    w/ lucide icons, 2-4 cols) · `Testimonials` (quote/name/role) ·
-    `Pricing` (tiers, highlighted) · `MenuList` (menu/service/price lists
-    with sections) · `Faq` (accordion) · `CtaBand` (closing call-to-action)
-    · `ContactBlock` (working form + business details) · `Footer`.
+  - Marketing/front door: `Navbar` (brand, links, cta) · `Hero` with a
+    `variant`: `photo` (full-bleed `backgroundImage`, overlay + light text
+    built in), `split` (big framed `image` beside the copy), `statement`
+    (oversized type on glow + texture, optional `ticker` words scrolling
+    underneath), `default`. Never hand-roll a photo hero · `FeatureGrid`
+    `variant`: `cards` · `bento` (first feature = big brand-color tile) ·
+    `numbered` (01/02/03) · `list` · `ImageText` (story row: photo or
+    designed panel beside text; alternate `imageSide`) · `Steps` (how it
+    works) · `Marquee` (scrolling band of short words) · `StatsBand` (ONLY
+    owner-stated facts) · `Testimonials` · `Pricing` · `MenuList`
+    (menu/service/price lists; each group is a card, two across) · `Faq` ·
+    `CtaBand` `variant`: `glow` · `photo` · `dark` · `ContactBlock` ·
+    `Footer` · `Section` (wrap any custom section to get the spacing,
+    heading voice, tone and reveal).
+  - Every marketing block takes `tone` (`default` | `muted` | `texture` |
+    `primary` | `dark`) and `id`. **Rhythm rule:** never put two sections
+    with the same tone or the same layout next to each other. A home page
+    uses at least 4 different block types and at least one bold band
+    (`tone="primary"`, `tone="dark"`, a `Marquee`, or the bento lead tile).
   - **Business app chrome (dashboards, CRMs, portals, trackers, admin
     tools — our specialty):** `AppShell` (sidebar nav + topbar; wrap app
     pages in it) · `PageHeader` (title/description/actions) · `StatCards`
@@ -66,11 +86,12 @@ CSS approach, or state manager.
     controls really do the job (an upload control uploads, a filter
     filters). If you cannot wire it now, leave it out or show a disabled
     control labeled "Not set up yet", and name it in your final message.
-- **Bar**: 2026-quality design — strong typographic hierarchy, generous
-  whitespace, ONE accent used with restraint but with COMMITMENT (at least
-  one saturated accent moment per page; the minimal theme is the
-  deliberate monochrome exception), subtle borders over heavy shadows,
-  fully responsive, real copy for the business (never lorem ipsum).
+- **Bar**: a page that makes the owner say "wow" on first load. Big,
+  confident headlines (short — 3 to 8 words), strong contrast between
+  sections, at least one bold brand-color moment, motion from the blocks
+  (reveal, marquee, hover lift), real copy for the business (never lorem
+  ipsum). Plain white-card grids stacked one after another are the
+  failure mode to avoid. Fully responsive.
 - **The owner's design direction always wins**: when a request specifies
   colors, fonts, mood, layout, or reference styles, follow it precisely —
   expressed through the token system (retheme `globals.css` variables to
