@@ -12,6 +12,7 @@ export interface MenuListProps {
     title: string;
     /** One line under the group title (who it is for, what is included). */
     note?: string;
+    /** tag: a 1-3 word label ("New", "Popular"). Put longer notes in description. */
     items: Array<{ name: string; description?: string; price?: string; tag?: string }>;
   }>;
 }
@@ -42,12 +43,15 @@ export function MenuList({ id, tone, eyebrow, title, subtitle, sections }: MenuL
                   <div className="min-w-0 flex-1 break-words sm:flex-initial">
                     <p className="font-semibold">
                       {item.name}
-                      {item.tag && (
-                        <span className="ml-2 inline-block rounded-full bg-primary px-2 py-0.5 align-middle text-[0.7rem] font-semibold uppercase tracking-wide text-primary-foreground">
+                      {item.tag && item.tag.length <= 24 && (
+                        <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-primary px-2 py-0.5 align-middle text-[0.7rem] font-semibold uppercase tracking-wide text-primary-foreground">
                           {item.tag}
                         </span>
                       )}
                     </p>
+                    {item.tag && item.tag.length > 24 && (
+                      <p className="mt-1 text-sm font-medium text-primary">{item.tag}</p>
+                    )}
                     {item.description && (
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
                     )}
