@@ -93,16 +93,22 @@ function Bento({ features }: { features: FeatureGridProps["features"] }) {
     <div className="grid auto-rows-[minmax(13rem,auto)] gap-4 md:grid-cols-3">
       {features.map((f, i) => {
         const lead = i === 0;
-        const wide = !lead && features.length > 4 && i === 3;
+        // Lead tile + two beside it fill the first two rows; the rest run
+        // three across. The last tile stretches so no row has a gap.
+        const n = features.length;
+        const rest = Math.max(0, n - 3);
+        const left = rest % 3;
+        const last = i === n - 1 && i >= 3;
+        const wide = last && left === 2 ? "md:col-span-2" : last && left === 1 ? "md:col-span-3" : "";
         return (
           <div
             key={f.title}
             className={cn(
               "group relative flex flex-col justify-end overflow-hidden rounded-[calc(var(--radius)*1.5)] border p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl",
               lead
-                ? "border-transparent bg-primary text-primary-foreground md:col-span-2 md:row-span-2 md:p-10"
+                ? cn("border-transparent bg-primary text-primary-foreground md:col-span-2 md:p-10", n >= 3 && "md:row-span-2")
                 : "border-border bg-card text-card-foreground",
-              wide && "md:col-span-2",
+              wide,
             )}
           >
             {lead && (
