@@ -42,7 +42,7 @@ export function SectionShell({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={cn("relative w-full", TONE_CLASS[tone], className)}>
+    <section id={id} className={cn("relative w-full min-w-0", TONE_CLASS[tone], className)}>
       <div
         className={cn(
           "reveal mx-auto w-full px-4 py-16 sm:px-6 sm:py-24",

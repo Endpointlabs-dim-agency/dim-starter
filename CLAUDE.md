@@ -59,6 +59,9 @@ CSS approach, or state manager.
     with the same tone or the same layout next to each other. A home page
     uses at least 4 different block types and at least one bold band
     (`tone="primary"`, `tone="dark"`, a `Marquee`, or the bento lead tile).
+  - Every marketing block is a FULL-WIDTH section. Place blocks one after
+    another at the top level of the page — never inside `Section`, a grid
+    or another block. `MenuList` takes every group in ONE call.
   - **Business app chrome (dashboards, CRMs, portals, trackers, admin
     tools — our specialty):** `AppShell` (sidebar nav + topbar; wrap app
     pages in it) · `PageHeader` (title/description/actions) · `StatCards`

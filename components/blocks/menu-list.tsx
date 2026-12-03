@@ -39,7 +39,7 @@ export function MenuList({ id, tone, eyebrow, title, subtitle, sections }: MenuL
             <ul className="space-y-5">
               {s.items.map((item) => (
                 <li key={item.name} className="flex items-baseline gap-3">
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1 break-words sm:flex-initial">
                     <p className="font-semibold">
                       {item.name}
                       {item.tag && (
@@ -54,8 +54,8 @@ export function MenuList({ id, tone, eyebrow, title, subtitle, sections }: MenuL
                   </div>
                   {item.price && (
                     <>
-                      <span className="mx-1 flex-1 translate-y-[-0.2rem] border-b border-dotted border-muted-foreground/40" />
-                      <span className="heading whitespace-nowrap text-lg tabular-nums text-primary">{item.price}</span>
+                      <span className="mx-1 hidden flex-1 translate-y-[-0.2rem] border-b border-dotted border-muted-foreground/40 sm:block" />
+                      <span className="heading max-w-[45%] text-right text-lg tabular-nums text-primary sm:max-w-none sm:whitespace-nowrap">{item.price}</span>
                     </>
                   )}
                 </li>
